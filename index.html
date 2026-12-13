@@ -75,6 +75,26 @@
       animation: lightningSecondary 11s infinite 2.4s;
     }
 
+    /* Finom lebegő arany porszemek / szikrák */
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background-image: radial-gradient(circle at 30% 20%, rgba(255, 215, 0, 0.08) 2px, transparent 3px),
+                        radial-gradient(circle at 75% 40%, rgba(255, 215, 0, 0.06) 1.5px, transparent 2px),
+                        radial-gradient(circle at 15% 65%, rgba(255, 215, 0, 0.05) 2px, transparent 3px),
+                        radial-gradient(circle at 85% 80%, rgba(255, 215, 0, 0.07) 1.5px, transparent 2px),
+                        radial-gradient(circle at 50% 15%, rgba(255, 215, 0, 0.05) 2px, transparent 3px);
+      animation: floatParticles 25s linear infinite;
+    }
+
+    @keyframes floatParticles {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+      50% { opacity: 0.9; }
+      100% { transform: translateY(-40px) rotate(4deg); opacity: 0.6; }
+    }
+
     @keyframes lightningPulse {
       0%, 100% { opacity: 0; }
       6% { opacity: 0.55; }
@@ -114,12 +134,27 @@
     }
 
     .top-brand h1 {
-      font-size: 1.08rem;
-      font-weight: 800;
-      letter-spacing: 1.5px;
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 2px;
       color: var(--gold);
       text-transform: uppercase;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+    }
+
+    .clan-status-badge {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 215, 0, 0.12);
+      border: 1px solid rgba(255, 215, 0, 0.35);
+      color: var(--gold);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 2px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
     }
 
     .tag-controls {
@@ -187,7 +222,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-top: 34px;
+      margin-top: 50px;
     }
 
     .mercedes-lines {
@@ -217,8 +252,8 @@
     .center-clan-btn {
       position: relative;
       z-index: 5;
-      width: 120px;
-      height: 120px;
+      width: 126px;
+      height: 126px;
       border-radius: 50%;
       border: 2px solid var(--gold);
       background: radial-gradient(circle at 35% 30%, #2c2142, #120d1c 75%);
@@ -229,7 +264,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 3px;
       cursor: pointer;
       transition: transform 0.18s ease, box-shadow 0.25s ease;
     }
@@ -255,25 +290,25 @@
     }
 
     .center-clan-btn img {
-      width: 52px;
-      height: 52px;
+      width: 58px;
+      height: 58px;
       object-fit: contain;
       filter: drop-shadow(0 3px 8px rgba(255, 215, 0, 0.45));
     }
 
     .center-label {
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       font-weight: 800;
-      letter-spacing: 0.7px;
+      letter-spacing: 0.6px;
       color: var(--gold);
       text-transform: uppercase;
       line-height: 1.1;
       text-align: center;
-      padding: 0 6px;
+      padding: 0 4px;
     }
 
     .center-hint {
-      font-size: 0.6rem;
+      font-size: 0.58rem;
       color: #cfc9df;
       opacity: 0.92;
     }
@@ -295,8 +330,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      width: 108px;
-      min-height: 86px;
+      width: 112px;
+      min-height: 88px;
       padding: 10px 8px;
       border-radius: 16px;
       text-decoration: none;
@@ -324,7 +359,7 @@
     .hub-arena.expanded .branch-top {
       opacity: 1;
       pointer-events: auto;
-      transform: translate(-50%, calc(-50% - 126px)) scale(1);
+      transform: translate(-50%, calc(-50% - 130px)) scale(1);
       border-color: rgba(255, 215, 0, 0.78);
       color: var(--gold);
     }
@@ -332,7 +367,7 @@
     .hub-arena.expanded .branch-left {
       opacity: 1;
       pointer-events: auto;
-      transform: translate(calc(-50% - 108px), calc(-50% + 92px)) scale(1);
+      transform: translate(calc(-50% - 110px), calc(-50% + 94px)) scale(1);
       background: rgba(34, 40, 88, 0.96);
       border-color: rgba(130, 146, 255, 0.88);
       color: #ffffff;
@@ -341,7 +376,7 @@
     .hub-arena.expanded .branch-right {
       opacity: 1;
       pointer-events: auto;
-      transform: translate(calc(-50% + 108px), calc(-50% + 92px)) scale(1);
+      transform: translate(calc(-50% + 110px), calc(-50% + 94px)) scale(1);
       background: linear-gradient(155deg, rgba(255, 215, 0, 0.24), rgba(24, 18, 34, 0.97));
       border-color: var(--gold);
       color: #fff3b0;
@@ -349,19 +384,19 @@
 
     .hub-arena.expanded .branch-top:active,
     .hub-arena.expanded .branch-top.touched {
-      transform: translate(-50%, calc(-50% - 126px)) scale(0.94);
+      transform: translate(-50%, calc(-50% - 130px)) scale(0.94);
       box-shadow: 0 0 22px rgba(255, 215, 0, 0.45);
     }
 
     .hub-arena.expanded .branch-left:active,
     .hub-arena.expanded .branch-left.touched {
-      transform: translate(calc(-50% - 108px), calc(-50% + 92px)) scale(0.94);
+      transform: translate(calc(-50% - 110px), calc(-50% + 94px)) scale(0.94);
       box-shadow: 0 0 22px rgba(130, 146, 255, 0.55);
     }
 
     .hub-arena.expanded .branch-right:active,
     .hub-arena.expanded .branch-right.touched {
-      transform: translate(calc(-50% + 108px), calc(-50% + 92px)) scale(0.94);
+      transform: translate(calc(-50% + 110px), calc(-50% + 94px)) scale(0.94);
       box-shadow: 0 0 22px rgba(255, 215, 0, 0.5);
     }
 
@@ -443,6 +478,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      margin-bottom: 16px;
     }
 
     .rules-list li {
@@ -455,6 +491,43 @@
       color: #f3f1f8;
     }
 
+    .template-box {
+      border-top: 1px solid rgba(255, 215, 0, 0.2);
+      padding-top: 14px;
+      margin-top: 14px;
+    }
+
+    .template-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .template-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: rgba(255, 215, 0, 0.1);
+      border: 1px solid rgba(255, 215, 0, 0.45);
+      border-radius: 10px;
+      color: var(--gold);
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s, transform 0.12s;
+    }
+
+    .template-btn:active,
+    .template-btn.touched {
+      transform: scale(0.96);
+      background: rgba(255, 215, 0, 0.22);
+    }
+
     @media (max-width: 380px) {
       .hub-arena {
         width: 310px;
@@ -462,45 +535,45 @@
       }
 
       .center-clan-btn {
-        width: 106px;
-        height: 106px;
+        width: 112px;
+        height: 112px;
       }
 
       .center-clan-btn img {
-        width: 46px;
-        height: 46px;
+        width: 52px;
+        height: 52px;
       }
 
       .branch {
-        width: 98px;
-        min-height: 80px;
+        width: 102px;
+        min-height: 82px;
       }
 
       .hub-arena.expanded .branch-top {
-        transform: translate(-50%, calc(-50% - 116px)) scale(1);
+        transform: translate(-50%, calc(-50% - 118px)) scale(1);
       }
 
       .hub-arena.expanded .branch-left {
-        transform: translate(calc(-50% - 98px), calc(-50% + 84px)) scale(1);
+        transform: translate(calc(-50% - 100px), calc(-50% + 86px)) scale(1);
       }
 
       .hub-arena.expanded .branch-right {
-        transform: translate(calc(-50% + 98px), calc(-50% + 84px)) scale(1);
+        transform: translate(calc(-50% + 100px), calc(-50% + 86px)) scale(1);
       }
 
       .hub-arena.expanded .branch-top:active,
       .hub-arena.expanded .branch-top.touched {
-        transform: translate(-50%, calc(-50% - 116px)) scale(0.94);
+        transform: translate(-50%, calc(-50% - 118px)) scale(0.94);
       }
 
       .hub-arena.expanded .branch-left:active,
       .hub-arena.expanded .branch-left.touched {
-        transform: translate(calc(-50% - 98px), calc(-50% + 84px)) scale(0.94);
+        transform: translate(calc(-50% - 100px), calc(-50% + 86px)) scale(0.94);
       }
 
       .hub-arena.expanded .branch-right:active,
       .hub-arena.expanded .branch-right.touched {
-        transform: translate(calc(-50% + 98px), calc(-50% + 84px)) scale(0.94);
+        transform: translate(calc(-50% + 100px), calc(-50% + 86px)) scale(0.94);
       }
     }
   </style>
@@ -508,9 +581,11 @@
 <body>
   <div class="lightning-layer" aria-hidden="true"></div>
   <div class="lightning-secondary" aria-hidden="true"></div>
+  <div class="particles" aria-hidden="true"></div>
 
   <div class="stage">
     <header class="top-brand">
+      <span class="clan-status-badge">Level 24 • Aktív CW / CWL • Magyar Klán</span>
       <h1>ALL STARS HUN</h1>
       <div class="tag-controls">
         <button type="button" class="tag-pill" id="copyTagBtn" onclick="copyClanTag()">
@@ -562,7 +637,8 @@
         onclick="toggleHub()"
       >
         <img
-          src="https://api-assets.clashofclans.com/badges/200/XJ5t62jNREs_Rk-I6v1u2_FhN8bH_V3T9KzG70P_w6g.png"
+          src="https://i.imgur.com/gK64E2x.png"
+          onerror="this.src='https://api-assets.clashofclans.com/badges/200/XJ5t62jNREs_Rk-I6v1u2_FhN8bH_V3T9KzG70P_w6g.png'"
           alt="ALL STARS HUN címer"
         >
         <span class="center-label">ALL STARS HUN</span>
@@ -585,6 +661,13 @@
         <li><strong>🟢 CW / CWL védő CC:</strong> A védő CC maxos legyen a TH szinthez képest. Nagyon fontos, hogy a védelem a lehető legerősebb legyen.</li>
         <li><strong>🔵 Ranked:</strong> Aki tudja, nyomja a Rankedet, hiszen ettől függ, hogy a klán hányadik helyen áll a ranglistán. Reméljük, minél fentebb leszünk!</li>
       </ul>
+
+      <div class="template-box">
+        <div class="template-label">Jelentkezés Discordra</div>
+        <button type="button" class="template-btn" onclick="copyApplyTemplate()">
+          📝 Jelentkezési sablon másolása
+        </button>
+      </div>
     </div>
   </div>
 
@@ -608,7 +691,7 @@
     }
 
     document.addEventListener('touchstart', function (event) {
-      var interactive = event.target.closest('.center-clan-btn, .branch, .tag-pill, .close-modal-btn');
+      var interactive = event.target.closest('.center-clan-btn, .branch, .tag-pill, .close-modal-btn, .template-btn');
       if (interactive) {
         triggerTouchFeedback(interactive, 190);
       }
@@ -687,6 +770,20 @@
         showCopyMessage('Klántag: #8V92YGQ2');
       }
       document.body.removeChild(helper);
+    }
+
+    function copyApplyTemplate() {
+      var text = "Sziasztok! Szeretnék jelentkezni a klánba.\n" +
+                 "• Játékos nevem / Tag: \n" +
+                 "• Town Hall szint: \n" +
+                 "• Kor / Aktivitás: \n" +
+                 "• Miért csatlakoznék: ";
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          alert('Jelentkezési sablon másolva! Illeszd be a Discord szerveren.');
+        });
+      }
     }
   </script>
 </body>
