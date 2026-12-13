@@ -29,7 +29,6 @@
       color: #fff;
     }
 
-    /* Háttértérkép */
     .map-container {
       position: absolute;
       top: 0;
@@ -42,7 +41,6 @@
       transition: transform 0.5s ease;
     }
 
-    /* Sötétítő overlay */
     .overlay {
       position: absolute;
       top: 0;
@@ -53,7 +51,6 @@
       pointer-events: none;
     }
 
-    /* Felső sáv */
     .header-bar {
       position: absolute;
       top: 15px;
@@ -99,7 +96,6 @@
       font-size: 0.85rem;
     }
 
-    /* Kattintható erőd horgony */
     .fortress-trigger {
       position: absolute;
       top: 48%;
@@ -153,7 +149,6 @@
       100% { transform: scale(0.85); opacity: 0.8; }
     }
 
-    /* Alsó adatlap panel (Felúszó) */
     .bottom-sheet {
       position: absolute;
       bottom: -100%;
@@ -223,7 +218,6 @@
       cursor: pointer;
     }
 
-    /* Rács az adatoknak */
     .stats-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -239,11 +233,6 @@
       display: flex;
       align-items: center;
       gap: 10px;
-    }
-
-    .stat-card img {
-      width: 24px;
-      height: 24px;
     }
 
     .stat-info .label {
@@ -291,7 +280,6 @@
       color: #fff;
     }
 
-    /* Modal (Jelentkezési űrlap) */
     .modal {
       display: none;
       position: fixed;
@@ -344,7 +332,6 @@
   <div class="map-container" id="map">
     <div class="overlay"></div>
 
-    <!-- Felső sáv -->
     <div class="header-bar">
       <div class="clan-title">
         <h1 id="clan-name">ALL STARS HUN</h1>
@@ -353,14 +340,12 @@
       <button class="menu-btn" onclick="openApplyModal()">JELENTKEZÉS</button>
     </div>
 
-    <!-- Interaktív erőd pont -->
     <div class="fortress-trigger" onclick="toggleSheet()">
       <div class="pulse-ring"></div>
       <img id="fortress-badge" class="clan-badge-preview" src="https://api-assets.clashofclans.com/badges/200/XJ5t62jNREs_Rk-I6v1u2_FhN8bH_V3T9KzG70P_w6g.png" alt="Badge">
       <span class="fortress-tag">Klán Erőd</span>
     </div>
 
-    <!-- Alsó adatlap -->
     <div class="bottom-sheet" id="bottomSheet">
       <div class="sheet-handle" onclick="closeSheet()"></div>
       <div class="sheet-header">
@@ -420,7 +405,6 @@
     </div>
   </div>
 
-  <!-- Jelentkezési Modal -->
   <div class="modal" id="applyModal">
     <div class="modal-content">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
@@ -447,36 +431,56 @@
 
   <script>
     async function loadClanData() {
+      const summaryEl = document.getElementById('clan-summary');
       try {
         const res = await fetch('/api/clan');
         const data = await res.json();
-        
-        if (data && !data.error) {
-          document.getElementById('clan-name').textContent = data.name;
-          document.getElementById('clan-summary').textContent = `${data.members}/50 játékos · ${data.warWins} győzelem · Szint ${data.clanLevel}`;
-          
-          document.getElementById('sheet-name').textContent = data.name;
-          document.getElementById('sheet-tag-text').textContent = data.tag;
-          document.getElementById('val-members').textContent = `${data.members} / 50`;
-          document.getElementById('val-trophies').textContent = data.clanPoints.toLocaleString();
-          document.getElementById('val-wins').textContent = data.warWins;
-          document.getElementById('val-level').textContent = `Szint ${data.clanLevel}`;
-          document.getElementById('val-cwl').textContent = data.warLeague ? data.warLeague.name : 'Nincs';
-          document.getElementById('val-type').textContent = data.type === 'inviteOnly' ? 'Meghívásos' : 'Nyitott';
-          
-          if (data.badgeUrls && data.badgeUrls.medium) {
-            document.getElementById('fortress-badge').src = data.badgeUrls.medium;
-            document.getElementById('sheet-badge-img').src = data.badgeUrls.medium;
-          }
+
+        if (!res.ok || !data || data.error || data.reason) {
+          summaryEl.textContent = 'Élő adat jelenleg nem elérhető';
+          return;
+        }
+
+        const name = data.name || 'ALL STARS HUN';
+        const tag = data.tag || '#8V92YGQ2';
+        const members = Array.isArray(data.memberList)
+          ? data.memberList.length
+          : (typeof data.members === 'number' ? data.members : '--');
+        const points = typeof data.clanPoints === 'number'
+          ? data.clanPoints.toLocaleString('hu-HU')
+          : '--';
+        const wins = typeof data.warWins === 'number' ? data.warWins : '--';
+        const level = typeof data.clanLevel === 'number' ? data.clanLevel : '--';
+        const cwl = (data.warLeague && data.warLeague.name) ? data.warLeague.name : 'Nincs';
+        const typeLabel = data.type === 'inviteOnly'
+          ? 'Meghívásos'
+          : (data.type === 'open' ? 'Nyitott' : (data.type === 'closed' ? 'Zárt' : '--'));
+
+        document.getElementById('clan-name').textContent = name;
+        summaryEl.textContent = `${members}/50 játékos · ${wins} győzelem · Szint ${level}`;
+
+        document.getElementById('sheet-name').textContent = name;
+        document.getElementById('sheet-tag-text').textContent = tag;
+        document.getElementById('val-members').textContent = `${members} / 50`;
+        document.getElementById('val-trophies').textContent = points;
+        document.getElementById('val-wins').textContent = wins;
+        document.getElementById('val-level').textContent = `Szint ${level}`;
+        document.getElementById('val-cwl').textContent = cwl;
+        document.getElementById('val-type').textContent = typeLabel;
+
+        const badgeUrl = (data.badgeUrls && (data.badgeUrls.medium || data.badgeUrls.large || data.badgeUrls.small)) || '';
+        if (badgeUrl) {
+          document.getElementById('fortress-badge').src = badgeUrl;
+          document.getElementById('sheet-badge-img').src = badgeUrl;
         }
       } catch (err) {
+        summaryEl.textContent = 'Kapcsolódási hiba';
         console.error('Hiba az adatok lekérésekor:', err);
       }
     }
 
     function toggleSheet() {
-      const sheet = document.getElementById('bottomSheet');
-      sheet.classList.add('open');
+      document.getElementById('bottomSheet').classList.add('open');
     }
 
     function closeSheet() {
