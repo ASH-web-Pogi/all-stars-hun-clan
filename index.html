@@ -5,167 +5,265 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ALL STARS HUN — Klánportál</title>
   <style>
+    :root {
+      --gold: #ffd700;
+      --gold-dark: #c59618;
+      --bg-dark: #0c0812;
+      --card-bg: rgba(20, 15, 30, 0.96);
+      --border-gold: rgba(255, 215, 0, 0.45);
+      --discord: #5865f2;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background-color: #0e0a14;
-      color: #f4f4f6;
+    html, body {
+      width: 100%;
       min-height: 100vh;
-      line-height: 1.45;
-      padding: 16px 14px 32px;
-      background-image:
-        radial-gradient(circle at top, rgba(255, 215, 0, 0.12), transparent 55%),
-        linear-gradient(180deg, #120d1b 0%, #0b0810 100%);
+      background-color: var(--bg-dark);
+      color: #f5f4f8;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      overflow-x: hidden;
     }
 
-    .container {
+    .stage {
+      position: relative;
       width: 100%;
-      max-width: 520px;
-      margin: 0 auto;
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
-      gap: 16px;
-    }
-
-    .card {
-      background: rgba(24, 18, 34, 0.96);
-      border: 1px solid rgba(255, 215, 0, 0.35);
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
-    }
-
-    .header-top {
-      display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      justify-content: center;
+      padding: 24px 16px;
+      background-image:
+        radial-gradient(circle at 50% 48%, rgba(255, 215, 0, 0.14), rgba(12, 8, 18, 0.92) 68%),
+        url('https://i.imgur.com/8v92ygq2.jpg');
+      background-size: cover;
+      background-position: center;
     }
 
-    .brand-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
+    .top-brand {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      z-index: 10;
+      pointer-events: none;
+      width: 92%;
+      max-width: 420px;
     }
 
-    .clan-badge {
-      width: 54px;
-      height: 54px;
-      flex-shrink: 0;
-      object-fit: contain;
-    }
-
-    .clan-title {
-      font-size: 1.25rem;
+    .top-brand h1 {
+      font-size: 1.05rem;
       font-weight: 800;
-      color: #ffd700;
-      letter-spacing: 0.5px;
+      letter-spacing: 1.5px;
+      color: var(--gold);
+      text-transform: uppercase;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
     }
 
-    .clan-tag {
-      font-size: 0.85rem;
-      color: #c8c4d4;
+    .top-brand p {
+      font-size: 0.76rem;
+      color: #d4cfe2;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
       margin-top: 2px;
     }
 
-    .apply-top-btn {
-      background: rgba(255, 215, 0, 0.14);
-      color: #ffd700;
-      border: 1px solid rgba(255, 215, 0, 0.55);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .section-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: #b8b2c9;
-      margin-bottom: 12px;
-    }
-
-    .button-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .btn {
+    /* Fordított Mercedes-csillag elrendezés (1 fent, 2 lent) */
+    .hub-arena {
+      position: relative;
+      width: 340px;
+      height: 360px;
+      max-width: 94vw;
       display: flex;
       align-items: center;
       justify-content: center;
+      margin-top: 24px;
+    }
+
+    .mercedes-lines {
+      position: absolute;
+      inset: 0;
       width: 100%;
-      min-height: 48px;
-      padding: 13px 16px;
-      border-radius: 12px;
-      font-size: 0.96rem;
-      font-weight: 700;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .spoke {
+      stroke: rgba(255, 215, 0, 0.65);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-dasharray: 180;
+      stroke-dashoffset: 180;
+      transition: stroke-dashoffset 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+      opacity: 0;
+    }
+
+    .hub-arena.expanded .spoke {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+
+    .center-clan-btn {
+      position: relative;
+      z-index: 5;
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: radial-gradient(circle at 35% 30%, #2a203d, #120d1c 75%);
+      box-shadow:
+        0 0 0 6px rgba(255, 215, 0, 0.12),
+        0 12px 30px rgba(0, 0, 0, 0.85);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.25s ease;
+    }
+
+    .center-clan-btn:hover {
+      transform: scale(1.04);
+    }
+
+    .center-clan-btn:active {
+      transform: scale(0.97);
+    }
+
+    .hub-arena.expanded .center-clan-btn {
+      box-shadow:
+        0 0 0 8px rgba(255, 215, 0, 0.22),
+        0 0 28px rgba(255, 215, 0, 0.35),
+        0 14px 32px rgba(0, 0, 0, 0.9);
+    }
+
+    .center-clan-btn img {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      filter: drop-shadow(0 3px 8px rgba(255, 215, 0, 0.45));
+    }
+
+    .center-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      color: var(--gold);
+      text-transform: uppercase;
+      line-height: 1.1;
+      text-align: center;
+      padding: 0 6px;
+    }
+
+    .center-hint {
+      font-size: 0.6rem;
+      color: #cfc9df;
+      opacity: 0.85;
+    }
+
+    /* Három ág pozíciói a középpont (170, 180) körül */
+    .branch {
+      position: absolute;
+      z-index: 4;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.28s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 108px;
+      min-height: 86px;
+      padding: 10px 8px;
+      border-radius: 16px;
       text-decoration: none;
       text-align: center;
-      border: none;
+      border: 1.5px solid var(--border-gold);
+      background: var(--card-bg);
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.75);
       cursor: pointer;
     }
 
-    .btn-gold {
-      background: linear-gradient(135deg, #ffd700, #c9971b);
-      color: #120e17;
+    .branch-icon {
+      font-size: 1.35rem;
+      line-height: 1;
+      margin-bottom: 5px;
     }
 
-    .btn-discord {
-      background: #5865f2;
+    .branch-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: 0.2px;
+    }
+
+    /* 1. Felső ág: Szabályzat */
+    .hub-arena.expanded .branch-top {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, calc(-50% - 126px)) scale(1);
+      border-color: rgba(255, 215, 0, 0.75);
+      color: var(--gold);
+    }
+
+    /* 2. Bal alsó ág: Discord szerverünk */
+    .hub-arena.expanded .branch-left {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(calc(-50% - 108px), calc(-50% + 92px)) scale(1);
+      background: rgba(34, 40, 88, 0.96);
+      border-color: rgba(130, 146, 255, 0.85);
       color: #ffffff;
     }
 
-    .btn-outline {
-      background: rgba(255, 255, 255, 0.06);
-      color: #ffd700;
-      border: 1px solid rgba(255, 215, 0, 0.45);
+    /* 3. Jobb alsó ág: Klán megtekintése */
+    .hub-arena.expanded .branch-right {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(calc(-50% + 108px), calc(-50% + 92px)) scale(1);
+      background: linear-gradient(155deg, rgba(255, 215, 0, 0.22), rgba(24, 18, 34, 0.97));
+      border-color: var(--gold);
+      color: #fff3b0;
     }
 
-    .rules-box {
-      display: none;
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(255, 215, 0, 0.2);
+    .branch:active {
+      filter: brightness(1.12);
     }
 
-    .rules-box.open {
-      display: block;
+    .bottom-tip {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.75rem;
+      color: #b9b3ca;
+      background: rgba(12, 8, 18, 0.78);
+      border: 1px solid rgba(255, 215, 0, 0.22);
+      padding: 6px 12px;
+      border-radius: 999px;
+      z-index: 10;
+      white-space: nowrap;
     }
 
-    .rules-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .rules-list li {
-      background: rgba(255, 255, 255, 0.04);
-      border-left: 3px solid #ffd700;
-      border-radius: 8px;
-      padding: 11px 12px;
-      font-size: 0.92rem;
-      color: #f0eef7;
-    }
-
+    /* Szabályzat felugró kártya */
     .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.82);
+      background: rgba(0, 0, 0, 0.84);
       z-index: 50;
       align-items: center;
       justify-content: center;
@@ -179,12 +277,13 @@
     .modal-card {
       width: 100%;
       max-width: 440px;
-      background: #181222;
-      border: 1px solid rgba(255, 215, 0, 0.45);
-      border-radius: 16px;
-      padding: 18px;
-      max-height: 88vh;
+      background: #171122;
+      border: 1.5px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 20px;
+      max-height: 86vh;
       overflow-y: auto;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.85);
     }
 
     .modal-head {
@@ -194,13 +293,13 @@
       margin-bottom: 14px;
     }
 
-    .modal-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #ffd700;
+    .modal-head h2 {
+      font-size: 1.08rem;
+      color: var(--gold);
+      font-weight: 800;
     }
 
-    .close-btn {
+    .close-modal-btn {
       width: 34px;
       height: 34px;
       border-radius: 50%;
@@ -211,155 +310,166 @@
       cursor: pointer;
     }
 
-    .field {
-      margin-bottom: 12px;
+    .rules-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .field label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: #ffd700;
-      margin-bottom: 6px;
-    }
-
-    .field input,
-    .field textarea {
-      width: 100%;
-      padding: 11px 12px;
+    .rules-list li {
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 3px solid var(--gold);
       border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.06);
-      color: #ffffff;
-      font-size: 0.95rem;
+      padding: 11px 13px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: #f3f1f8;
     }
 
-    .field input:focus,
-    .field textarea:focus {
-      outline: none;
-      border-color: #ffd700;
-    }
+    @media (max-width: 380px) {
+      .hub-arena {
+        width: 310px;
+        height: 340px;
+      }
 
-    .status-note {
-      display: none;
-      margin-top: 12px;
-      padding: 12px;
-      border-radius: 10px;
-      background: rgba(255, 215, 0, 0.12);
-      border: 1px solid rgba(255, 215, 0, 0.4);
-      font-size: 0.88rem;
-      color: #fff3b0;
-    }
+      .center-clan-btn {
+        width: 106px;
+        height: 106px;
+      }
 
-    .status-note.open {
-      display: block;
+      .center-clan-btn img {
+        width: 46px;
+        height: 46px;
+      }
+
+      .branch {
+        width: 98px;
+        min-height: 80px;
+      }
+
+      .hub-arena.expanded .branch-top {
+        transform: translate(-50%, calc(-50% - 116px)) scale(1);
+      }
+
+      .hub-arena.expanded .branch-left {
+        transform: translate(calc(-50% - 98px), calc(-50% + 84px)) scale(1);
+      }
+
+      .hub-arena.expanded .branch-right {
+        transform: translate(calc(-50% + 98px), calc(-50% + 84px)) scale(1);
+      }
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <header class="card">
-      <div class="header-top">
-        <div class="brand-left">
-          <img
-            class="clan-badge"
-            src="https://api-assets.clashofclans.com/badges/200/XJ5t62jNREs_Rk-I6v1u2_FhN8bH_V3T9KzG70P_w6g.png"
-            alt="ALL STARS HUN címer"
-          >
-          <div>
-            <div class="clan-title">ALL STARS HUN</div>
-            <div class="clan-tag">Klántag: #8V92YGQ2</div>
-          </div>
-        </div>
-        <button type="button" class="apply-top-btn" onclick="openApplyModal()">Jelentkezés</button>
-      </div>
+  <div class="stage">
+    <header class="top-brand">
+      <h1>ALL STARS HUN</h1>
+      <p>#8V92YGQ2</p>
     </header>
 
-    <section class="card">
-      <div class="section-label">Gyors elérés és közösség</div>
-      <div class="button-stack">
-        <a href="clashofclans://action=OpenClanProfile&tag=%238V92YGQ2" class="btn btn-gold">
-          Klán megnyitása a játékban (#8V92YGQ2)
-        </a>
+    <div class="hub-arena" id="hubArena">
+      <!-- Fordított Mercedes-csillag vonalai (középpont: 170, 180) -->
+      <svg class="mercedes-lines" viewBox="0 0 340 360" aria-hidden="true">
+        <line class="spoke" x1="170" y1="180" x2="170" y2="56" />
+        <line class="spoke" x1="170" y1="180" x2="64" y2="270" />
+        <line class="spoke" x1="170" y1="180" x2="276" y2="270" />
+      </svg>
 
-        <a href="https://discord.gg/njGU9TnCd" target="_blank" rel="noopener noreferrer" class="btn btn-discord">
-          Belépés a Discord szerverre
-        </a>
+      <!-- Felső ág: Szabályzat -->
+      <button type="button" class="branch branch-top" onclick="openRules(event)">
+        <span class="branch-icon">📜</span>
+        <span class="branch-title">Szabályzat</span>
+      </button>
 
-        <button type="button" class="btn btn-outline" onclick="toggleRules()" aria-expanded="false" id="rulesToggleBtn">
-          Klán szabályok megtekintése
-        </button>
-      </div>
+      <!-- Bal alsó ág: Discord szerverünk -->
+      <a
+        href="https://discord.gg/njGU9TnCd"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="branch branch-left"
+        onclick="event.stopPropagation()"
+      >
+        <span class="branch-icon">💬</span>
+        <span class="branch-title">Discord szerverünk</span>
+      </a>
 
-      <div class="rules-box" id="rulesBox">
-        <ul class="rules-list">
-          <li><strong>⚪ Inaktivitás:</strong> Max 4 nap. Aki tudja, hogy tovább inaktív lesz, jelezze, és nem lesz kirúgva.</li>
-          <li><strong>🔴 Raid / CG / CW / CWL:</strong> Mindenki a képességeinek megfelelően a lehető legjobban tolja le.</li>
-          <li><strong>🟢 CW / CWL védő CC:</strong> A védő CC maxos legyen a TH szinthez képest. Nagyon fontos, hogy a védelem a lehető legerősebb legyen.</li>
-          <li><strong>🔵 Ranked:</strong> Aki tudja, nyomja a Rankedet, hiszen ettől függ, hogy a klán hányadik helyen áll a ranglistán. Reméljük, minél fentebb leszünk!</li>
-        </ul>
-      </div>
-    </section>
-  </main>
+      <!-- Jobb alsó ág: Klán megtekintése -->
+      <a
+        href="clashofclans://action=OpenClanProfile&tag=%238V92YGQ2"
+        class="branch branch-right"
+        onclick="event.stopPropagation()"
+      >
+        <span class="branch-icon">🛡️</span>
+        <span class="branch-title">Klán megtekintése</span>
+      </a>
 
-  <div class="modal-backdrop" id="applyModal" onclick="handleBackdropClick(event)">
-    <div class="modal-card">
+      <!-- Központi klánjelvény -->
+      <button
+        type="button"
+        class="center-clan-btn"
+        id="centerClanBtn"
+        aria-expanded="false"
+        aria-controls="hubArena"
+        onclick="toggleHub()"
+      >
+        <img
+          src="https://api-assets.clashofclans.com/badges/200/XJ5t62jNREs_Rk-I6v1u2_FhN8bH_V3T9KzG70P_w6g.png"
+          alt="ALL STARS HUN címer"
+        >
+        <span class="center-label">ALL STARS HUN</span>
+        <span class="center-hint" id="centerHint">Koppints</span>
+      </button>
+    </div>
+
+    <div class="bottom-tip" id="bottomTip">Nyomj a klánra a menü kinyitásához</div>
+  </div>
+
+  <!-- Szabályzat modal -->
+  <div class="modal-backdrop" id="rulesModal" onclick="handleBackdrop(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
       <div class="modal-head">
-        <div class="modal-title">Jelentkezés a klánba</div>
-        <button type="button" class="close-btn" onclick="closeApplyModal()" aria-label="Bezárás">✕</button>
+        <h2>ALL STARS HUN – Szabályzat</h2>
+        <button type="button" class="close-modal-btn" onclick="closeRules()" aria-label="Bezárás">✕</button>
       </div>
-
-      <form onsubmit="handleApplySubmit(event)">
-        <div class="field">
-          <label for="playerTag">Játékos neved vagy tag-ed (#...)</label>
-          <input type="text" id="playerTag" required placeholder="Pl.: #ABC123XYZ">
-        </div>
-
-        <div class="field">
-          <label for="thLevel">Town Hall szint</label>
-          <input type="number" id="thLevel" min="1" max="17" required placeholder="Pl.: 15">
-        </div>
-
-        <div class="field">
-          <label for="playerNote">Bemutatkozás / Üzenet</label>
-          <textarea id="playerNote" rows="3" placeholder="Írd le röviden, miért csatlakoznál..."></textarea>
-        </div>
-
-        <button type="submit" class="btn btn-gold">Jelentkezés előkészítése</button>
-      </form>
-
-      <div class="status-note" id="applyStatus">
-        A jelentkezési adatok kitöltve. A gyorsabb egyeztetéshez lépj be a Discord szerverre, és nyisd meg a klánt a játékban a <strong>#8V92YGQ2</strong> taggel.
-      </div>
+      <ul class="rules-list">
+        <li><strong>⚪ Inaktivitás:</strong> Max 4 nap. Aki tudja, hogy tovább inaktív lesz, jelezze, és nem lesz kirúgva.</li>
+        <li><strong>🔴 Raid / CG / CW / CWL:</strong> Mindenki a képességeinek megfelelően a lehető legjobban tolja le.</li>
+        <li><strong>🟢 CW / CWL védő CC:</strong> A védő CC maxos legyen a TH szinthez képest. Nagyon fontos, hogy a védelem a lehető legerősebb legyen.</li>
+        <li><strong>🔵 Ranked:</strong> Aki tudja, nyomja a Rankedet, hiszen ettől függ, hogy a klán hányadik helyen áll a ranglistán. Reméljük, minél fentebb leszünk!</li>
+      </ul>
     </div>
   </div>
 
   <script>
-    function toggleRules() {
-      var box = document.getElementById('rulesBox');
-      var btn = document.getElementById('rulesToggleBtn');
-      var isOpen = box.classList.toggle('open');
-      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-      btn.textContent = isOpen ? 'Klán szabályok elrejtése' : 'Klán szabályok megtekintése';
+    function toggleHub() {
+      var arena = document.getElementById('hubArena');
+      var btn = document.getElementById('centerClanBtn');
+      var hint = document.getElementById('centerHint');
+      var tip = document.getElementById('bottomTip');
+
+      var isExpanded = arena.classList.toggle('expanded');
+      btn.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+      hint.textContent = isExpanded ? 'Bezárás' : 'Koppints';
+      tip.textContent = isExpanded
+        ? 'Válassz a 3 ág közül, vagy nyomj a klánra a bezáráshoz'
+        : 'Nyomj a klánra a menü kinyitásához';
     }
 
-    function openApplyModal() {
-      document.getElementById('applyModal').classList.add('open');
+    function openRules(event) {
+      if (event) event.stopPropagation();
+      document.getElementById('rulesModal').classList.add('open');
     }
 
-    function closeApplyModal() {
-      document.getElementById('applyModal').classList.remove('open');
+    function closeRules() {
+      document.getElementById('rulesModal').classList.remove('open');
     }
 
-    function handleBackdropClick(event) {
-      if (event.target.id === 'applyModal') {
-        closeApplyModal();
+    function handleBackdrop(event) {
+      if (event.target.id === 'rulesModal') {
+        closeRules();
       }
-    }
-
-    function handleApplySubmit(event) {
-      event.preventDefault();
-      document.getElementById('applyStatus').classList.add('open');
     }
   </script>
 </body>
