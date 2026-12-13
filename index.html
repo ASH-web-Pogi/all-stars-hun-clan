@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALL STARS HUN - Clan Portal</title>
+  <style>
+    :root {
+      --gold: #FFD700;
+      --gold-dark: #C59B27;
+      --purple-glow: #9d4edd;
+      --bg-dark: #0e0a14;
+      --card-bg: rgba(22, 17, 29, 0.92);
+      --border-gold: rgba(255, 215, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    }
+
+    body, html {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-dark);
+      color: #fff;
+    }
+
+    /* Háttértérkép */
+    .map-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('bg.jpg');
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.5s ease;
+    }
+
+    /* Sötétítő overlay */
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, transparent 40%, rgba(10, 5, 18, 0.8) 100%);
+      pointer-events: none;
+    }
+
+    /* Felső sáv */
+    .header-bar {
+      position: absolute;
+      top: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      max-width: 500px;
+      background: rgba(13, 9, 20, 0.85);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(8px);
+    }
+
+    .clan-title h1 {
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+      color: var(--gold);
+      font-weight: 800;
+      text-transform: uppercase;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+    }
+
+    .clan-stats-summary {
+      font-size: 0.75rem;
+      color: #ccc;
+      margin-top: 2px;
+    }
+
+    .menu-btn {
+      background: rgba(255, 215, 0, 0.1);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    /* Kattintható erőd horgony */
+    .fortress-trigger {
+      position: absolute;
+      top: 48%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+    }
+
+    .pulse-ring {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border: 3px solid var(--gold);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+      pointer-events: none;
+    }
+
+    .clan-badge-preview {
+      width: 48px;
+      height: 48px;
+      z-index: 6;
+      filter: drop-shadow(0 2px 8px rgba(255,215,0,0.6));
+    }
+
+    .fortress-tag {
+      background: rgba(0, 0, 0, 0.85);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-size: 0.7rem;
+      font-weight: bold;
+      margin-top: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.85); opacity: 0.8; }
+      50% { transform: scale(1.1); opacity: 0.4; }
+      100% { transform: scale(0.85); opacity: 0.8; }
+    }
+
+    /* Alsó adatlap panel (Felúszó) */
+    .bottom-sheet {
+      position: absolute;
+      bottom: -100%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: var(--card-bg);
+      border-top: 2px solid var(--gold);
+      border-radius: 20px 20px 0 0;
+      padding: 20px;
+      z-index: 20;
+      transition: bottom 0.4s cubic-bezier(0.1, 0.76, 0.55, 0.94);
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(10px);
+    }
+
+    .bottom-sheet.open {
+      bottom: 0;
+    }
+
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      background: #555;
+      border-radius: 2px;
+      margin: 0 auto 15px auto;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 15px;
+    }
+
+    .sheet-title-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sheet-badge {
+      width: 50px;
+      height: 50px;
+    }
+
+    .sheet-title h2 {
+      font-size: 1.3rem;
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .sheet-tag {
+      font-size: 0.8rem;
+      color: var(--gold);
+    }
+
+    .close-btn {
+      background: rgba(255,255,255,0.1);
+      border: none;
+      color: #fff;
+      font-size: 1.2rem;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    /* Rács az adatoknak */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stat-card img {
+      width: 24px;
+      height: 24px;
+    }
+
+    .stat-info .label {
+      font-size: 0.7rem;
+      color: #999;
+      text-transform: uppercase;
+    }
+
+    .stat-info .value {
+      font-size: 0.95rem;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .btn-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn {
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: transform 0.1s;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), #b8860b);
+      color: #000;
+      border: none;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+
+    /* Modal (Jelentkezési űrlap) */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.85);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-content {
+      background: #16111d;
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 20px;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--gold);
+      margin-bottom: 5px;
+    }
+
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 10px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 8px;
+      color: #fff;
+      font-size: 0.9rem;
+    }
+
+    .form-group input:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="map-container" id="map">
+    <div class="overlay"></div>
+
+    <!-- Felső sáv -->
+    <div class="header-bar">
+      <div class="clan-title">
+        <h1 id="clan-name">ALL STARS HUN</h1>
+        <div class="clan-stats-summary" id="clan-summary">Betöltés...</div>
+      </div>
+      <button class="menu-btn" onclick="openApplyModal()">JELENTKEZÉS</button>
+    </div>
+
+    <!-- Interaktív erőd pont -->
+    <div class="fortress-trigger" onclick="toggleSheet()">
+      <div class="pulse-ring"></div>
+      <img id="fortress-badge" class="clan-badge-preview" src="https://api-assets.clashofclans.com/badges/200/XJ5t62jNREs_Rk-I6v1u2_FhN8bH_V3T9KzG70P_w6g.png" alt="Badge">
+      <span class="fortress-tag">Klán Erőd</span>
+    </div>
+
+    <!-- Alsó adatlap -->
+    <div class="bottom-sheet" id="bottomSheet">
+      <div class="sheet-handle" onclick="closeSheet()"></div>
+      <div class="sheet-header">
+        <div class="sheet-title-box">
+          <img id="sheet-badge-img" class="sheet-badge" src="" alt="">
+          <div class="sheet-title">
+            <h2 id="sheet-name">ALL STARS HUN</h2>
+            <div class="sheet-tag" id="sheet-tag-text">#8V92YGQ2</div>
+          </div>
+        </div>
+        <button class="close-btn" onclick="closeSheet()">✕</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-info">
+            <div class="label">Tagok</div>
+            <div class="value" id="val-members">-- / 50</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-info">
+            <div class="label">Klán Pontok</div>
+            <div class="value" id="val-trophies">--</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-info">
+            <div class="label">Háborús győzelmek</div>
+            <div class="value" id="val-wins">--</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-info">
+            <div class="label">Szint</div>
+            <div class="value" id="val-level">Level --</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-info">
+            <div class="label">CWL Liga</div>
+            <div class="value" id="val-cwl">--</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-info">
+            <div class="label">Típus</div>
+            <div class="value" id="val-type">--</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <a id="game-link" href="clashofclans://action=OpenClanProfile&tag=%238V92YGQ2" class="btn btn-primary">Megnyitás játékban</a>
+        <button class="btn btn-secondary" onclick="openApplyModal()">Jelentkezés</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Jelentkezési Modal -->
+  <div class="modal" id="applyModal">
+    <div class="modal-content">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+        <h3 style="color:var(--gold)">Klán Jelentkezés</h3>
+        <button class="close-btn" onclick="closeApplyModal()">✕</button>
+      </div>
+      <form id="applyForm" onsubmit="submitForm(event)">
+        <div class="form-group">
+          <label>Játékos Neved / Tag-ed (#...)</label>
+          <input type="text" id="p_tag" required placeholder="Pl: #ABC123XYZ">
+        </div>
+        <div class="form-group">
+          <label>Town Hall Szint</label>
+          <input type="number" id="p_th" min="1" max="17" required placeholder="Pl: 14">
+        </div>
+        <div class="form-group">
+          <label>Üzenet / Bemutatkozás</label>
+          <textarea id="p_msg" rows="3" placeholder="Miért szeretnél csatlakozni?"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%">Küldés</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    async function loadClanData() {
+      try {
+        const res = await fetch('/api/clan');
+        const data = await res.json();
+        
+        if (data && !data.error) {
+          document.getElementById('clan-name').textContent = data.name;
+          document.getElementById('clan-summary').textContent = `${data.members}/50 játékos · ${data.warWins} győzelem · Szint ${data.clanLevel}`;
+          
+          document.getElementById('sheet-name').textContent = data.name;
+          document.getElementById('sheet-tag-text').textContent = data.tag;
+          document.getElementById('val-members').textContent = `${data.members} / 50`;
+          document.getElementById('val-trophies').textContent = data.clanPoints.toLocaleString();
+          document.getElementById('val-wins').textContent = data.warWins;
+          document.getElementById('val-level').textContent = `Szint ${data.clanLevel}`;
+          document.getElementById('val-cwl').textContent = data.warLeague ? data.warLeague.name : 'Nincs';
+          document.getElementById('val-type').textContent = data.type === 'inviteOnly' ? 'Meghívásos' : 'Nyitott';
+          
+          if (data.badgeUrls && data.badgeUrls.medium) {
+            document.getElementById('fortress-badge').src = data.badgeUrls.medium;
+            document.getElementById('sheet-badge-img').src = data.badgeUrls.medium;
+          }
+        }
+      } catch (err) {
+        console.error('Hiba az adatok lekérésekor:', err);
+      }
+    }
+
+    function toggleSheet() {
+      const sheet = document.getElementById('bottomSheet');
+      sheet.classList.add('open');
+    }
+
+    function closeSheet() {
+      document.getElementById('bottomSheet').classList.remove('open');
+    }
+
+    function openApplyModal() {
+      document.getElementById('applyModal').style.display = 'flex';
+    }
+
+    function closeApplyModal() {
+      document.getElementById('applyModal').style.display = 'none';
+    }
+
+    function submitForm(e) {
+      e.preventDefault();
+      alert('Sikeres jelentkezés! A klán vezetősége hamarosan ellenőrzi a profilodat.');
+      closeApplyModal();
+    }
+
+    window.onload = loadClanData;
+  </script>
+</body>
+</html>
