@@ -92,7 +92,7 @@
 
     .fortress-trigger {
       position: absolute;
-      top: 45%;
+      top: 43%;
       left: 50%;
       transform: translate(-50%, -50%);
       width: 130px;
@@ -143,7 +143,6 @@
       100% { transform: scale(0.86); opacity: 0.8; }
     }
 
-    /* Központi gyorsgomb-panel */
     .quick-panel {
       position: absolute;
       bottom: 20px;
@@ -211,7 +210,6 @@
       color: var(--gold);
     }
 
-    /* Felugró ablakok (Szabályzat & Jelentkezés) */
     .modal {
       display: none;
       position: fixed;
@@ -233,7 +231,7 @@
       border-radius: 16px;
       padding: 20px;
       width: 100%;
-      max-width: 440px;
+      max-width: 450px;
       max-height: 85vh;
       overflow-y: auto;
     }
@@ -294,117 +292,4 @@
       width: 100%;
       padding: 10px;
       background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 8px;
-      color: #fff;
-      font-size: 0.9rem;
-    }
-
-    .form-group input:focus,
-    .form-group textarea:focus {
-      outline: none;
-      border-color: var(--gold);
-    }
-  </style>
-</head>
-<body>
-
-  <div class="map-container">
-    <div class="overlay"></div>
-
-    <div class="header-bar">
-      <div class="clan-title">
-        <h1>ALL STARS HUN</h1>
-        <div class="clan-sub">Klántag: #8V92YGQ2</div>
-      </div>
-      <button class="menu-btn" onclick="openModal('applyModal')">JELENTKEZÉS</button>
-    </div>
-
-    <div class="fortress-trigger" onclick="openModal('rulesModal')">
-      <div class="pulse-ring"></div>
-      <img class="clan-badge-preview" src="https://api-assets.clashofclans.com/badges/200/XJ5t62jNREs_Rk-I6v1u2_FhN8bH_V3T9KzG70P_w6g.png" alt="Klán címer">
-      <span class="fortress-tag">Szabályzat</span>
-    </div>
-
-    <div class="quick-panel">
-      <div class="panel-title">Gyors elérés a klánhoz</div>
-      <div class="action-buttons">
-        <a href="clashofclans://action=OpenClanProfile&tag=%238V92YGQ2" class="btn btn-clan">
-          Klán elérése a játékban (#8V92YGQ2)
-        </a>
-        <!-- https://m.me/j/WBs6Y_kRUCkfKzIy/?send_source=gc%3Acopy_invite_link_c -->
-        <a href="https://m.me/j/WBs6Y_kRUCkfKzIy/?send_source=gc%3Acopy_invite_link_c" target="_blank" rel="noopener noreferrer" class="btn btn-messenger">
-          Belépés a Messenger csoportba
-        </a>
-        <button type="button" onclick="openModal('rulesModal')" class="btn btn-rules">
-          Klán szabályok megtekintése
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Szabályzat ablak -->
-  <div class="modal" id="rulesModal" onclick="backdropClose(event, 'rulesModal')">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h3>ALL STARS HUN – Szabályzat</h3>
-        <button class="close-btn" onclick="closeModal('rulesModal')">✕</button>
-      </div>
-      <ul class="rules-list">
-        <li><strong>Aktivitás:</strong> legyél jelen a klán életében, vegyél részt a közös körökben és tartsd naprakészen a státuszodat.</li>
-        <li><strong>Háború és CWL:</strong> ha zöldre állítod magad, mindkét támadást használd fel a megbeszélt célpontokra.</li>
-        <li><strong>Kommunikáció:</strong> a Messenger csoportban jelezd előre, ha elfoglaltság miatt kimaradsz vagy csúszol.</li>
-        <li><strong>Tisztelet és csapatszellem:</strong> kulturált hangnem, segítőkészség és a vezetőség kéréseinek betartása.</li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- Jelentkezési ablak -->
-  <div class="modal" id="applyModal" onclick="backdropClose(event, 'applyModal')">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h3>Klán Jelentkezés</h3>
-        <button class="close-btn" onclick="closeModal('applyModal')">✕</button>
-      </div>
-      <form onsubmit="submitForm(event)">
-        <div class="form-group">
-          <label>Játékos neved / Tag-ed (#...)</label>
-          <input type="text" required placeholder="Pl.: #ABC123XYZ">
-        </div>
-        <div class="form-group">
-          <label>Town Hall szint</label>
-          <input type="number" min="1" max="17" required placeholder="Pl.: 15">
-        </div>
-        <div class="form-group">
-          <label>Üzenet / Bemutatkozás</label>
-          <textarea rows="3" placeholder="Írd le röviden, miért csatlakoznál..."></textarea>
-        </div>
-        <button type="submit" class="btn btn-clan" style="width: 100%;">Jelentkezés elküldése</button>
-      </form>
-    </div>
-  </div>
-
-  <script>
-    function openModal(id) {
-      document.getElementById(id).classList.add('open');
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-    }
-
-    function backdropClose(event, id) {
-      if (event.target.id === id) {
-        closeModal(id);
-      }
-    }
-
-    function submitForm(event) {
-      event.preventDefault();
-      alert('Jelentkezés rögzítve! A csatlakozáshoz nyisd meg a klánt a játékban vagy lépj be a Messenger csoportba.');
-      event.target.reset();
-      closeModal('applyModal');
-    }
-  </script>
-</body>
-</html>
+      border: 1px solid rgba(255, 255
