@@ -20,38 +20,36 @@
       font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
     }
 
-    body, html {
+    html, body {
+      min-height: 100%;
       width: 100%;
-      height: 100%;
-      overflow: hidden;
       background-color: var(--bg-dark);
       color: #fff;
+      overflow-x: hidden;
+      overflow-y: auto;
     }
 
-    .map-container {
+    .page-wrapper {
       position: relative;
+      min-height: 100vh;
       width: 100%;
-      height: 100%;
-      background-image: url('https://i.imgur.com/8v92ygq2.jpg');
+      background-image:
+        radial-gradient(circle, rgba(10, 5, 18, 0.35) 20%, rgba(10, 5, 18, 0.92) 100%),
+        url('https://i.imgur.com/8v92ygq2.jpg');
       background-size: cover;
       background-position: center;
-    }
-
-    .overlay {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle, rgba(10, 5, 18, 0.25) 25%, rgba(10, 5, 18, 0.88) 100%);
-      pointer-events: none;
+      padding: 18px 14px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
     }
 
     .header-bar {
-      position: absolute;
-      top: 15px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 92%;
+      width: 100%;
       max-width: 520px;
-      background: rgba(13, 9, 20, 0.88);
+      margin: 0 auto;
+      background: rgba(13, 9, 20, 0.9);
       border: 1px solid var(--border-gold);
       border-radius: 14px;
       padding: 12px 16px;
@@ -59,7 +57,6 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      z-index: 10;
       box-shadow: 0 6px 24px rgba(0, 0, 0, 0.65);
       backdrop-filter: blur(8px);
     }
@@ -79,31 +76,35 @@
     }
 
     .menu-btn {
-      background: rgba(255, 215, 0, 0.12);
+      background: rgba(255, 215, 0, 0.14);
       border: 1px solid var(--gold);
       color: var(--gold);
       border-radius: 8px;
       padding: 8px 12px;
       font-weight: 700;
       cursor: pointer;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       white-space: nowrap;
     }
 
+    .center-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 8px auto;
+    }
+
     .fortress-trigger {
-      position: absolute;
-      top: 43%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 130px;
-      height: 130px;
+      position: relative;
+      width: 126px;
+      height: 126px;
       border-radius: 50%;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      z-index: 5;
     }
 
     .pulse-ring {
@@ -117,44 +118,40 @@
     }
 
     .clan-badge-preview {
-      width: 50px;
-      height: 50px;
-      z-index: 6;
+      width: 48px;
+      height: 48px;
+      z-index: 2;
       filter: drop-shadow(0 2px 8px rgba(255, 215, 0, 0.6));
     }
 
     .fortress-tag {
-      background: rgba(0, 0, 0, 0.88);
+      background: rgba(0, 0, 0, 0.9);
       border: 1px solid var(--gold);
       color: var(--gold);
       padding: 3px 9px;
       border-radius: 12px;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       margin-top: 6px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      z-index: 6;
+      z-index: 2;
     }
 
     @keyframes pulse {
-      0% { transform: scale(0.86); opacity: 0.8; }
+      0% { transform: scale(0.86); opacity: 0.85; }
       50% { transform: scale(1.08); opacity: 0.35; }
-      100% { transform: scale(0.86); opacity: 0.8; }
+      100% { transform: scale(0.86); opacity: 0.85; }
     }
 
     .quick-panel {
-      position: absolute;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 92%;
+      width: 100%;
       max-width: 480px;
+      margin: 0 auto;
       background: var(--card-bg);
       border: 1px solid var(--border-gold);
       border-radius: 18px;
       padding: 16px;
-      z-index: 10;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
       backdrop-filter: blur(10px);
     }
@@ -186,7 +183,7 @@
       cursor: pointer;
       text-decoration: none;
       border: none;
-      transition: transform 0.12s ease, opacity 0.15s ease;
+      transition: transform 0.12s ease;
     }
 
     .btn:active {
@@ -199,7 +196,7 @@
     }
 
     .btn-messenger {
-      background: rgba(0, 132, 255, 0.18);
+      background: rgba(0, 132, 255, 0.2);
       border: 1px solid rgba(77, 166, 255, 0.65);
       color: #e6f2ff;
     }
@@ -292,4 +289,116 @@
       width: 100%;
       padding: 10px;
       background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      color: #fff;
+      font-size: 0.9rem;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-wrapper">
+    <div class="header-bar">
+      <div class="clan-title">
+        <h1>ALL STARS HUN</h1>
+        <div class="clan-sub">Klántag: #8V92YGQ2</div>
+      </div>
+      <button class="menu-btn" onclick="openModal('applyModal')">JELENTKEZÉS</button>
+    </div>
+
+    <div class="center-area">
+      <div class="fortress-trigger" onclick="openModal('rulesModal')">
+        <div class="pulse-ring"></div>
+        <img class="clan-badge-preview" src="https://api-assets.clashofclans.com/badges/200/XJ5t62jNREs_Rk-I6v1u2_FhN8bH_V3T9KzG70P_w6g.png" alt="Klán címer">
+        <span class="fortress-tag">Szabályzat</span>
+      </div>
+    </div>
+
+    <div class="quick-panel">
+      <div class="panel-title">Gyors elérés a klánhoz</div>
+      <div class="action-buttons">
+        <a href="clashofclans://action=OpenClanProfile&tag=%238V92YGQ2" class="btn btn-clan">
+          Klán elérése a játékban (#8V92YGQ2)
+        </a>
+        <a href="https://m.me/j/WBs6Y_kRUCkfKzIy/?send_source=gc%3Acopy_invite_link_c" target="_blank" rel="noopener noreferrer" class="btn btn-messenger">
+          Belépés a Messenger csoportba
+        </a>
+        <button type="button" onclick="openModal('rulesModal')" class="btn btn-rules">
+          Klán szabályok megtekintése
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Szabályzat ablak -->
+  <div class="modal" id="rulesModal" onclick="backdropClose(event, 'rulesModal')">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>ALL STARS HUN – Szabályzat</h3>
+        <button class="close-btn" onclick="closeModal('rulesModal')">✕</button>
+      </div>
+      <ul class="rules-list">
+        <li>⚪ <strong>Inaktivitás:</strong> Max 4 nap. Aki tudja, hogy tovább inaktív lesz, jelezze, és nem lesz kirúgva.</li>
+        <li>🔴 <strong>Raid / CG / CW / CWL:</strong> Mindenki a képességeinek megfelelően a lehető legjobban tolja le.</li>
+        <li>🟢 <strong>CW / CWL védő CC:</strong> A védő CC maxos legyen a TH szinthez képest. Nagyon fontos, hogy a védelem a lehető legerősebb legyen.</li>
+        <li>🔵 <strong>Ranked:</strong> Aki tudja, nyomja a Rankedet, hiszen ettől függ, hogy a klán hányadik helyen áll a ranglistán. Reméljük, minél fentebb leszünk!</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Jelentkezési ablak -->
+  <div class="modal" id="applyModal" onclick="backdropClose(event, 'applyModal')">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Klán Jelentkezés</h3>
+        <button class="close-btn" onclick="closeModal('applyModal')">✕</button>
+      </div>
+      <form onsubmit="submitForm(event)">
+        <div class="form-group">
+          <label>Játékos neved / Tag-ed (#...)</label>
+          <input type="text" required placeholder="Pl.: #ABC123XYZ">
+        </div>
+        <div class="form-group">
+          <label>Town Hall szint</label>
+          <input type="number" min="1" max="17" required placeholder="Pl.: 15">
+        </div>
+        <div class="form-group">
+          <label>Üzenet / Bemutatkozás</label>
+          <textarea rows="3" placeholder="Írd le röviden, miért csatlakoznál..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-clan" style="width: 100%;">Jelentkezés elküldése</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function backdropClose(event, id) {
+      if (event.target.id === id) {
+        closeModal(id);
+      }
+    }
+
+    function submitForm(event) {
+      event.preventDefault();
+      alert('Jelentkezés rögzítve! A csatlakozáshoz nyisd meg a klánt a játékban vagy lépj be a Messenger csoportba.');
+      event.target.reset();
+      closeModal('applyModal');
+    }
+  </script>
+</body>
+</html>
